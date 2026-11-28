@@ -1,0 +1,338 @@
+---
+import { GraduationCap } from '@lucide/astro';
+import { certifications, education } from '../data/content';
+import { withBase } from '../utils/paths';
+
+const panels = certifications.map((certification) => ({
+  ...certification,
+  media: certification.images ?? (certification.image ? [certification.image] : []),
+}));
+---
+
+<section id="certifications" class="scroll-mt-20 py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="section-heading" data-section-heading>
+      <span class="section-heading-line" aria-hidden="true"></span>
+      <h1 class="section-heading-title font-display text-3xl font-bold text-paper sm:text-4xl">
+        <span class="section-heading-clip"><span class="section-heading-text">Certifications &amp; Education</span></span>
+      </h1>
+    </div>
+
+    <h3 class="mt-14 font-display text-2xl font-semibold text-paper">Certifications</h3>
+    <p class="mt-2 text-sm text-mist">Hover (or tap) a bar to expand the certificate.</p>
+
+    <div class="cert-accordion mt-8">
+      {panels.map((certification, index) => (
+        <article
+          class:list={[
+            'cert-panel',
+            index === 0 && 'is-active',
+            certification.group && 'cert-panel--group',
+          ]}
+          style={`--cert-color: ${certification.color}`}
+          data-cert-panel
+          tabindex="0"
+          aria-label={`${certification.name} by ${certification.issuer}`}
+        >
+          <div class="cert-media">
+            {certification.media.map((src) => (
+              <img class="cert-img" src={withBase(src)} alt={`${certification.name} - ${certification.issuer}`} loading="lazy" />
+            ))}
+          </div>
+          <div class="cert-label">
+            <span class="cert-label-name">{certification.name}</span>
+            <span class="cert-label-issuer">{certification.issuer}</span>
+          </div>
+          <div class="cert-detail">
+            <span class="cert-tag">{certification.tag}</span>
+            <p class="cert-detail-issuer">{certification.issuer}</p>
+            <h4 class="cert-detail-name">{certification.name}</h4>
+            <p class="cert-detail-period">{certification.period}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <h3 class="mt-16 font-display text-2xl font-semibold text-paper">Education</h3>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {education.map((item) => (
+        <div class="rounded-2xl border border-line bg-card p-6">
+          <GraduationCap size={22} class="text-accent" />
+          <p class="mt-4 font-medium text-paper">{item.degree}</p>
+          <p class="mt-1 text-sm text-mist">{item.institution}</p>
+          <p class="mt-1 text-xs text-mist">{item.period}</p>
+          {item.status && <p class="mt-2 text-xs text-accent">{item.status}</p>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cert-accordion {
+    display: flex;
+    gap: 0.75rem;
+    height: clamp(340px, 40vw, 430px);
+  }
+
+  .cert-panel {
+    --cert-detail-h: 7.5rem;
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid var(--color-line);
+    background: var(--cert-color, var(--color-charcoal));
+    cursor: pointer;
+    outline: none;
+    transition:
+      flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease;
+  }
+
+  .cert-panel:hover,
+  .cert-panel:focus-visible,
+  .cert-panel.is-active {
+    flex-grow: 4.5;
+  }
+
+  .cert-panel--group:hover,
+  .cert-panel--group:focus-visible,
+  .cert-panel--group.is-active {
+    flex-grow: 7;
+  }
+
+  .cert-panel:focus-visible {
+    border-color: var(--color-accent);
+  }
+
+  .cert-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem;
+    opacity: 0;
+    transition:
+      opacity 0.45s ease 0.1s,
+      bottom 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cert-panel.is-active .cert-media {
+    inset: 0 0 var(--cert-detail-h) 0;
+    opacity: 1;
+  }
+
+  .cert-img {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 0.5rem;
+    background: var(--cert-color, var(--color-charcoal));
+  }
+
+  .cert-label {
+    position: absolute;
+    left: 0.85rem;
+    top: 1.1rem;
+    bottom: 1.1rem;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.55rem;
+    transition: opacity 0.3s ease;
+  }
+
+  .cert-panel.is-active .cert-label {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cert-label span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 100%;
+  }
+
+  .cert-label-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--color-paper);
+  }
+
+  .cert-label-issuer {
+    font-size: 0.78rem;
+    color: var(--color-mist);
+  }
+
+  .cert-detail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    height: var(--cert-detail-h);
+    padding: 0.9rem 1.4rem;
+    overflow: hidden;
+    background: linear-gradient(
+      to top,
+      rgba(6, 8, 10, 0.97) 0%,
+      rgba(6, 8, 10, 0.9) 55%,
+      rgba(6, 8, 10, 0.55) 100%
+    );
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.35s ease 0.18s,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+    pointer-events: none;
+  }
+
+  .cert-panel.is-active .cert-detail {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cert-tag {
+    display: inline-block;
+    margin-bottom: 0.45rem;
+    padding: 0.18rem 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: rgba(233, 236, 239, 0.08);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .cert-detail-issuer {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mist);
+  }
+
+  .cert-detail-name {
+    margin-top: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-paper);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cert-detail-period {
+    margin-top: 0.3rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--color-accent-2);
+  }
+
+  @media (max-width: 767px) {
+    .cert-panel {
+      --cert-detail-h: 8.5rem;
+    }
+
+    .cert-accordion {
+      flex-direction: column;
+      height: auto;
+    }
+
+    .cert-panel {
+      flex: none;
+      height: 68px;
+      transition:
+        height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease;
+    }
+
+    .cert-panel:hover,
+    .cert-panel:focus-visible,
+    .cert-panel.is-active,
+    .cert-panel--group:hover,
+    .cert-panel--group:focus-visible,
+    .cert-panel--group.is-active {
+      flex: none;
+      height: 320px;
+    }
+
+    .cert-label {
+      left: 1rem;
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+      align-items: center;
+      width: calc(100% - 2rem);
+      gap: 0.5rem;
+    }
+
+    .cert-label span {
+      writing-mode: horizontal-tb;
+      transform: none;
+      max-width: 100%;
+      max-height: none;
+    }
+
+    .cert-label-name {
+      font-size: 0.9rem;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+    .cert-label-issuer {
+      flex: 0 0 auto;
+      min-width: 0;
+      max-width: 45%;
+    }
+
+    .cert-detail {
+      padding: 0.85rem 1.1rem;
+    }
+
+    .cert-detail-name {
+      font-size: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cert-panel,
+    .cert-media,
+    .cert-detail {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const wrap = document.querySelector('.cert-accordion');
+  if (wrap) {
+    const panels = Array.from(wrap.querySelectorAll<HTMLElement>('[data-cert-panel]'));
+    const activate = (panel: HTMLElement) => {
+      panels.forEach((p) => p.classList.toggle('is-active', p === panel));
+    };
+    panels.forEach((panel) => {
+      panel.addEventListener('mouseenter', () => activate(panel));
+      panel.addEventListener('click', () => activate(panel));
+      panel.addEventListener('focus', () => activate(panel));
+    });
+  }
+</script>

@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+}
+
+const { title, description, canonical } = Astro.props;
+const basePath = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const canonicalUrl = canonical ?? `https://gouravjangid0.github.io${basePath}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Gourav Jangid',
+  jobTitle: 'Data Analyst',
+  description:
+    'Early-career Data Analyst focused on Python, SQL, Power BI and AI-assisted analytics, building data analytics workflows, dashboards and data products.',
+  url: canonicalUrl,
+  email: 'mailto:gouravjangid696@gmail.com',
+  sameAs: [
+    'https://github.com/gouravjangid0',
+    'https://www.linkedin.com/in/gourav-jangid-82bb82329/',
+    'https://datiotools.com',
+    'https://www.fiverr.com/s/bk0PPgN',
+  ],
+};
+
+const fullTitle = title;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gourav Jangid" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" type="image/x-icon" href={withBase('/favicon.ico')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true">
+      <div class="atmo-glow"></div>
+      <div class="atmo-clouds"></div>
+      <div class="atmo-clouds--mid"></div>
+      <div class="atmo-billows"></div>
+      <div class="atmo-billows--fine"></div>
+      <div class="atmo-clouds--deep"></div>
+      <div class="atmo-fog"></div>
+      <div class="atmo-vignette"></div>
+      <div class="atmo-grain"></div>
+    </div>
+    <Navbar />
+    <slot />
+    <script is:inline>
+      const headings = document.querySelectorAll('[data-section-heading]');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.4 }
+        );
+        headings.forEach((heading) => observer.observe(heading));
+      } else {
+        headings.forEach((heading) => heading.classList.add('is-revealed'));
+      }
+    </script>
+  </body>
+</html>

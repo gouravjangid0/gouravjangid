@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://gouravjangid0.github.io/gouravjangid/sitemap-index.xml
+

@@ -1,0 +1,76 @@
+---
+import type { Project } from '../data/content';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  project: Project;
+  index?: number;
+}
+
+const { project, index = 0 } = Astro.props;
+const href = project.live ?? project.github ?? withBase(`/projects/${project.slug}`);
+const isExternal = href.startsWith('http');
+const preview = project.previewImage ?? project.screenshots[0]?.src;
+---
+
+<article class="sheet">
+  <a
+    class="sheet-media"
+    href={href}
+    target={isExternal ? '_blank' : undefined}
+    rel={isExternal ? 'noopener noreferrer' : undefined}
+    aria-label={`${project.title} - ${isExternal ? 'opens in a new tab' : 'view case study'}`}
+    draggable="false"
+  >
+    {preview && (
+      <img src={withBase(preview)} alt="" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+    )}
+  </a>
+</article>
+
+<style>
+  .sheet {
+    position: relative;
+    overflow: hidden;
+    color: #e9ecef;
+    background: rgba(26, 30, 36, 0.8);
+    border-radius: 50% / 2.6%;
+    box-shadow:
+      inset 0 1px 0 rgba(226, 232, 238, 0.14),
+      0 34px 60px -28px rgba(0, 0, 0, 0.82),
+      0 12px 24px -16px rgba(0, 0, 0, 0.6);
+  }
+
+  .sheet:focus-within {
+    outline: 2px solid #c9d0d7;
+    outline-offset: 4px;
+  }
+
+  .sheet-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 14 / 9;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 120% at 20% 0%, #333a42 0%, #232930 60%, #171b20 100%);
+  }
+
+  .sheet-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    transform: scale(1.045);
+    transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .sheet:hover .sheet-media img {
+    transform: scale(1.09);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sheet-media img {
+      transition: none;
+    }
+  }
+</style>

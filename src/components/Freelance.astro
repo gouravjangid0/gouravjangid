@@ -1,0 +1,35 @@
+---
+import { Briefcase, Mail } from '@lucide/astro';
+import { services, site } from '../data/content';
+---
+
+<section id="hire" class="scroll-mt-20 bg-charcoal/40 py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="section-heading" data-section-heading>
+      <span class="section-heading-line" aria-hidden="true"></span>
+      <h1 class="section-heading-title font-display text-3xl font-bold text-paper sm:text-4xl">
+        <span class="section-heading-clip"><span class="section-heading-text">Let&#39;s Work Together</span></span>
+      </h1>
+    </div>
+    <p class="mt-4 max-w-2xl text-mist">
+      Available for freelance projects in data analytics, dashboard development, and AI-assisted analytics.
+    </p>
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <div class="rounded-2xl border border-line bg-card p-6">
+          <Briefcase size={20} class="text-accent" />
+          <p class="mt-4 text-paper">{service}</p>
+        </div>
+      ))}
+    </div>
+    <div class="mt-10">
+      <a
+        href={`mailto:${site.email}`}
+        class="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
+      >
+        <Mail size={16} />
+        Email Me
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+import { projects } from '../../data/content';
+import Layout from '../../layouts/Layout.astro';
+import ProjectCaseStudy from '../../components/ProjectCaseStudy.astro';
+
+export async function getStaticPaths() {
+  const paths = projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+  return paths;
+}
+
+const { project } = Astro.props;
+---
+
+<Layout title={`${project.title} | Gourav Jangid`} description={project.tagline}>
+  <main>
+    <ProjectCaseStudy project={project} />
+  </main>
+</Layout>

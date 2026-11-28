@@ -1,0 +1,1156 @@
+---
+---
+
+<div class="hire-me" data-hire-me inert aria-hidden="true">
+  <svg class="hire-me__web" data-hire-me-web aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="hire-me-glow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="1.1" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <filter id="hire-me-soft" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="2.2" />
+      </filter>
+      <radialGradient id="hire-me-halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#e8eef6" stop-opacity="0.16" />
+        <stop offset="60%" stop-color="#aab6c4" stop-opacity="0.05" />
+        <stop offset="100%" stop-color="#aab6c4" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="hire-me-dew" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+        <stop offset="60%" stop-color="#dfe6ef" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#9aa5b2" stop-opacity="0.12" />
+      </radialGradient>
+    </defs>
+    <g data-hire-me-ambient></g>
+    <g data-hire-me-shadow></g>
+    <g data-hire-me-strands></g>
+    <g data-hire-me-cross></g>
+    <g data-hire-me-nodes></g>
+    <g data-hire-me-snare></g>
+  </svg>
+
+  <div class="hire-me__dock" data-hire-me-dock>
+    <a class="hire-me__btn" data-hire-me-btn href="#hire">
+      <span class="hire-me__label">Hire Me</span>
+    </a>
+  </div>
+
+  <svg class="hire-me__cursor" data-hire-me-cursor-top aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="hire-me-cursor-shadow" x="-60%" y="-60%" width="220%" height="220%">
+        <feDropShadow dx="0" dy="2.4" stdDeviation="2.6" flood-color="#000000" flood-opacity="0.55" />
+      </filter>
+      <radialGradient id="hire-me-cursor-fill" cx="32%" cy="24%" r="85%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+        <stop offset="45%" stop-color="#c6cfdb" stop-opacity="0.26" />
+        <stop offset="100%" stop-color="#5c6674" stop-opacity="0.3" />
+      </radialGradient>
+    </defs>
+    <g data-hire-me-cursor-root>
+      <g data-hire-me-cursor-body></g>
+      <g data-hire-me-silk>
+        <g data-hire-me-silk-spin></g>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .hire-me {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.35s ease,
+      visibility 0s linear 0.35s;
+  }
+
+  .hire-me.is-visible {
+    visibility: visible;
+    opacity: 1;
+    transition:
+      opacity 0.35s ease,
+      visibility 0s;
+  }
+
+  .hire-me__web {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .hire-me__cursor {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .hire-me__dock {
+    position: absolute;
+    top: max(1.1rem, env(safe-area-inset-top));
+    right: max(1.1rem, env(safe-area-inset-right));
+    z-index: 2;
+    pointer-events: auto;
+    transform: translate3d(0, -10px, 0);
+    transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.28, 1);
+  }
+
+  .hire-me.is-visible .hire-me__dock {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .hire-me__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.68rem 1.3rem;
+    border: 1px solid rgba(245, 245, 245, 0.32);
+    border-radius: 999px;
+    background:
+      radial-gradient(
+        120% 170% at 26% -18%,
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(255, 255, 255, 0.07) 38%,
+        rgba(255, 255, 255, 0) 62%
+      ),
+      linear-gradient(180deg, #2d2d2d 0%, #101010 46%, #050505 62%, #131313 100%);
+    color: #f2f4f6;
+    font-family: var(--font-sans, "Inter", ui-sans-serif, system-ui, sans-serif);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.3),
+      inset 0 -10px 18px rgba(0, 0, 0, 0.55),
+      0 6px 16px rgba(0, 0, 0, 0.5),
+      0 1px 2px rgba(0, 0, 0, 0.8);
+    transform-origin: 50% 50%;
+    will-change: transform;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .hire-me__btn::before {
+    content: "";
+    position: absolute;
+    inset: 2px 11% 52% 11%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0));
+    filter: blur(1px);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  .hire-me__label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hire-me__btn:hover,
+  .hire-me.is-live .hire-me__btn {
+    border-color: rgba(244, 244, 245, 0.55);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.34),
+      inset 0 -10px 18px rgba(0, 0, 0, 0.55),
+      0 6px 16px rgba(0, 0, 0, 0.5),
+      0 0 24px rgba(63, 63, 70, 0.22);
+  }
+
+  :global(html.hire-me-is-live),
+  :global(html.hire-me-is-live *) {
+    cursor: none !important;
+  }
+
+  @media (max-width: 640px) {
+    .hire-me__dock {
+      top: max(4.75rem, env(safe-area-inset-top));
+      right: max(0.85rem, env(safe-area-inset-right));
+    }
+
+    .hire-me__btn {
+      padding: 0.6rem 1.05rem;
+      font-size: 0.8125rem;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-hire-me]");
+    if (!root) return;
+
+    const btn = root.querySelector("[data-hire-me-btn]");
+    const web = root.querySelector("[data-hire-me-web]");
+    const ambientLayer = root.querySelector("[data-hire-me-ambient]");
+    const shadowLayer = root.querySelector("[data-hire-me-shadow]");
+    const strandLayer = root.querySelector("[data-hire-me-strands]");
+    const crossLayer = root.querySelector("[data-hire-me-cross]");
+    const nodeLayer = root.querySelector("[data-hire-me-nodes]");
+    const snareLayer = root.querySelector("[data-hire-me-snare]");
+    const cursorRoot = root.querySelector("[data-hire-me-cursor-root]");
+    const cursorBodyLayer = root.querySelector("[data-hire-me-cursor-body]");
+    const silkLayer = root.querySelector("[data-hire-me-silk]");
+    const silkSpin = root.querySelector("[data-hire-me-silk-spin]");
+    const projects = document.getElementById("projects");
+    const hire = document.getElementById("hire");
+    if (
+      !btn ||
+      !web ||
+      !ambientLayer ||
+      !shadowLayer ||
+      !strandLayer ||
+      !crossLayer ||
+      !nodeLayer ||
+      !snareLayer ||
+      !cursorRoot ||
+      !cursorBodyLayer ||
+      !silkLayer ||
+      !silkSpin ||
+      !projects ||
+      !hire
+    ) {
+      return;
+    }
+
+    const NS = "http://www.w3.org/2000/svg";
+    const TAU = Math.PI * 2;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+    const smooth = (value) => {
+      const t = clamp(value, 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const angleDiff = (a, b) => {
+      let d = a - b;
+      while (d > Math.PI) d -= TAU;
+      while (d < -Math.PI) d += TAU;
+      return d;
+    };
+    const makeRandom = (seed) => {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return () => (s = (s * 16807) % 2147483647) / 2147483647;
+    };
+
+    const SILK = [
+      "#f8f4ec",
+      "#eef2f8",
+      "#d9dfe7",
+      "#c0c8d2",
+      "#a3adb9",
+      "#828d9a",
+      "#f1ebdf",
+    ];
+    const rand = makeRandom(20260225);
+
+    const pathD = (pts, tension = 1, close = false) => {
+      if (!pts.length) return "";
+      let d = `M${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+      for (let i = 0; i < pts.length - 1; i += 1) {
+        const p0 = pts[Math.max(0, i - 1)];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[Math.min(pts.length - 1, i + 2)];
+        const c1x = p1[0] + ((p2[0] - p0[0]) * tension) / 6;
+        const c1y = p1[1] + ((p2[1] - p0[1]) * tension) / 6;
+        const c2x = p2[0] - ((p3[0] - p1[0]) * tension) / 6;
+        const c2y = p2[1] - ((p3[1] - p1[1]) * tension) / 6;
+        d += `C${c1x.toFixed(2)} ${c1y.toFixed(2)} ${c2x.toFixed(2)} ${c2y.toFixed(2)} ${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
+      }
+      return close ? `${d}Z` : d;
+    };
+
+    const makePath = (layer, attrs) => {
+      const el = document.createElementNS(NS, "path");
+      el.setAttribute("fill", "none");
+      Object.keys(attrs).forEach((key) => el.setAttribute(key, attrs[key]));
+      layer.appendChild(el);
+      return el;
+    };
+
+    const makeCircle = (layer, attrs) => {
+      const el = document.createElementNS(NS, "circle");
+      Object.keys(attrs).forEach((key) => el.setAttribute(key, attrs[key]));
+      layer.appendChild(el);
+      return el;
+    };
+
+    const OUTLINE = [
+      [0, 0],
+      [0, 18],
+      [4.6, 13.6],
+      [7.6, 20.4],
+      [10.9, 19],
+      [8, 12.4],
+      [14, 12.4],
+    ];
+
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    OUTLINE.forEach(([x, y]) => {
+      minX = Math.min(minX, x);
+      minY = Math.min(minY, y);
+      maxX = Math.max(maxX, x);
+      maxY = Math.max(maxY, y);
+    });
+    const cursorCX = (minX + maxX) / 2;
+    const cursorCY = (minY + maxY) / 2;
+
+    const outlineSamples = [];
+    for (let i = 0; i < OUTLINE.length; i += 1) {
+      const a = OUTLINE[i];
+      const b = OUTLINE[(i + 1) % OUTLINE.length];
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      const len = Math.hypot(dx, dy) || 1;
+      let nx = -dy / len;
+      let ny = dx / len;
+      const mx = (a[0] + b[0]) / 2 - cursorCX;
+      const my = (a[1] + b[1]) / 2 - cursorCY;
+      if (nx * mx + ny * my < 0) {
+        nx = -nx;
+        ny = -ny;
+      }
+      for (let j = 0; j < 6; j += 1) {
+        const t = j / 6;
+        const x = a[0] + dx * t;
+        const y = a[1] + dy * t;
+        outlineSamples.push({
+          x,
+          y,
+          nx,
+          ny,
+          angle: Math.atan2(y - cursorCY, x - cursorCX),
+        });
+      }
+    }
+
+    const nearestOutline = (angle) => {
+      let best = 0;
+      let bestDiff = Infinity;
+      for (let i = 0; i < outlineSamples.length; i += 1) {
+        const diff = Math.abs(angleDiff(outlineSamples[i].angle, angle));
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          best = i;
+        }
+      }
+      return best;
+    };
+
+    const cursorD = `M${OUTLINE.map((p) => `${p[0]} ${p[1]}`).join(" L")} Z`;
+    const cursorMark = makePath(cursorBodyLayer, {
+      d: cursorD,
+      fill: "url(#hire-me-cursor-fill)",
+      stroke: "#f3f6fa",
+      "stroke-width": "1.25",
+      "stroke-linejoin": "round",
+      filter: "url(#hire-me-cursor-shadow)",
+      opacity: "0",
+    });
+    const cursorGlint = makePath(cursorBodyLayer, {
+      d: "M1.6 3.4 L1.6 14.4",
+      stroke: "#ffffff",
+      "stroke-width": "0.7",
+      "stroke-linecap": "round",
+      opacity: "0",
+    });
+
+    const chordD = (a, b, bow) => {
+      const mx = (a.x + b.x) / 2;
+      const my = (a.y + b.y) / 2;
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const len = Math.hypot(dx, dy) || 1;
+      return `M${a.x.toFixed(2)} ${a.y.toFixed(2)} Q${(mx - (dy / len) * bow).toFixed(2)} ${(my + (dx / len) * bow).toFixed(2)} ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
+    };
+
+    const silkChords = [
+      { a: 2, b: 25, bow: 3.2, tone: SILK[0], width: 0.85, opacity: 0.5 },
+      { a: 9, b: 33, bow: -2.6, tone: SILK[1], width: 0.65, opacity: 0.42 },
+      { a: 15, b: 38, bow: 2.2, tone: SILK[2], width: 0.55, opacity: 0.36 },
+      { a: 5, b: 28, bow: -3.4, tone: SILK[6], width: 0.5, opacity: 0.32 },
+      { a: 21, b: 36, bow: 2.8, tone: SILK[0], width: 0.45, opacity: 0.28 },
+    ].map((spec) => ({
+      spec,
+      el: makePath(silkSpin, {
+        d: chordD(outlineSamples[spec.a], outlineSamples[spec.b], spec.bow),
+        stroke: spec.tone,
+        "stroke-width": String(spec.width),
+        "stroke-linecap": "round",
+        opacity: "0",
+      }),
+    }));
+
+    const halo = makeCircle(snareLayer, {
+      cx: String(cursorCX),
+      cy: String(cursorCY),
+      r: "34",
+      fill: "url(#hire-me-halo)",
+      opacity: "0",
+    });
+
+    const STRAND_COUNT = 18;
+    const strands = [];
+    for (let i = 0; i < STRAND_COUNT; i += 1) {
+      const depth = rand();
+      const slot = STRAND_COUNT > 1 ? i / (STRAND_COUNT - 1) : 0.5;
+      strands.push({
+        spread: (slot - 0.5) * 1.9 + (rand() - 0.5) * 0.3,
+        depth,
+        delay: Math.pow(rand(), 1.35) * 0.55,
+        tone: SILK[Math.floor(rand() * SILK.length)],
+        echoTone: SILK[Math.floor(rand() * SILK.length)],
+        width: lerp(0.5, 1.05, depth) * (0.85 + rand() * 0.45),
+        opacity: lerp(0.42, 0.9, depth) * (0.82 + rand() * 0.3),
+        bow: (rand() - 0.5) * 30,
+        sag: 2 + rand() * 9,
+        waveAmp: 1 + rand() * 2.4,
+        waveFreq: 1.5 + rand() * 1.9,
+        phase: rand() * TAU,
+        speed: 0.45 + rand() * 1.05,
+        jitter: (rand() - 0.5) * 0.22,
+        wrap:
+          rand() < 0.62
+            ? (rand() < 0.5 ? -1 : 1) * (2 + Math.floor(rand() * 4))
+            : 0,
+        echoScale: 0.45 + rand() * 0.25,
+        echoOffset: 0.9 + rand() * 1.8,
+        glow: rand() < 0.22,
+      });
+    }
+
+    const strandEls = new Array(strands.length);
+    strands
+      .map((spec, index) => ({ spec, index }))
+      .sort((a, b) => a.spec.depth - b.spec.depth)
+      .forEach(({ spec, index }) => {
+        const shadow =
+          spec.depth > 0.45
+            ? makePath(shadowLayer, {
+                stroke: spec.echoTone,
+                "stroke-width": String(spec.width * 3.2),
+                "stroke-linecap": "round",
+                filter: "url(#hire-me-soft)",
+                opacity: "0",
+              })
+            : null;
+        const main = makePath(strandLayer, {
+          stroke: spec.tone,
+          "stroke-width": String(spec.width),
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          opacity: "0",
+        });
+        if (spec.glow) main.setAttribute("filter", "url(#hire-me-glow)");
+        const echo = makePath(strandLayer, {
+          stroke: spec.echoTone,
+          "stroke-width": String(Math.max(0.32, spec.width * spec.echoScale)),
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          opacity: "0",
+        });
+        const dot = makeCircle(nodeLayer, {
+          r: String(0.8 + spec.depth * 0.7),
+          fill: "url(#hire-me-dew)",
+          opacity: "0",
+        });
+        const wrap = spec.wrap
+          ? makePath(silkLayer, {
+              stroke: spec.tone,
+              "stroke-width": String(Math.max(0.4, spec.width * 0.7)),
+              "stroke-linecap": "round",
+              opacity: "0",
+            })
+          : null;
+        const knot = spec.wrap
+          ? makeCircle(silkLayer, {
+              r: String(0.9 + spec.depth * 0.5),
+              fill: "#f4f7fb",
+              opacity: "0",
+            })
+          : null;
+        strandEls[index] = {
+          spec,
+          main,
+          echo,
+          shadow,
+          dot,
+          wrap,
+          knot,
+          pts: [],
+          ext: 0,
+        };
+      });
+
+    const crossSpecs = [];
+    for (let i = 0; i < 12; i += 1) {
+      const a = Math.floor(rand() * (STRAND_COUNT - 2));
+      const b = clamp(a + 1 + Math.floor(rand() * 3), 0, STRAND_COUNT - 1);
+      const base = Math.max(strands[a].delay, strands[b].delay);
+      crossSpecs.push({
+        a,
+        b,
+        t: 0.18 + rand() * 0.64,
+        bow: (rand() - 0.5) * 9,
+        delay: Math.min(0.8, base + 0.08 + rand() * 0.18),
+        tone: SILK[Math.floor(rand() * SILK.length)],
+        width: 0.32 + rand() * 0.3,
+        opacity: 0.16 + rand() * 0.26,
+      });
+    }
+    const crossEls = crossSpecs.map((spec) => ({
+      spec,
+      el: makePath(crossLayer, {
+        stroke: spec.tone,
+        "stroke-width": String(spec.width),
+        "stroke-linecap": "round",
+        opacity: "0",
+      }),
+      dot: makeCircle(nodeLayer, {
+        r: "0.9",
+        fill: "url(#hire-me-dew)",
+        opacity: "0",
+      }),
+    }));
+
+    const ambientSpecs = [
+      { ox: -230, oy: -150, amp: 80, speed: 0.21, tone: SILK[1], width: 1.1, opacity: 0.09 },
+      { ox: 240, oy: 170, amp: -70, speed: 0.28, tone: SILK[3], width: 0.85, opacity: 0.07 },
+    ];
+    const ambientEls = ambientSpecs.map((spec) => ({
+      spec,
+      el: makePath(ambientLayer, {
+        stroke: spec.tone,
+        "stroke-width": String(spec.width),
+        "stroke-linecap": "round",
+        filter: "url(#hire-me-soft)",
+        opacity: "0",
+      }),
+    }));
+
+    const buildPerimeter = (rect) => {
+      const radius = rect.height / 2;
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const half = Math.max(0, rect.width / 2 - radius);
+      const samples = [];
+      const push = (x, y, nx, ny) => {
+        samples.push({ x, y, nx, ny, angle: Math.atan2(y - cy, x - cx) });
+      };
+      for (let i = 0; i <= 20; i += 1) {
+        const angle = -Math.PI / 2 + (Math.PI * i) / 20;
+        push(
+          cx + half + Math.cos(angle) * radius,
+          cy + Math.sin(angle) * radius,
+          Math.cos(angle),
+          Math.sin(angle)
+        );
+      }
+      for (let i = 1; i <= 12; i += 1) {
+        const t = i / 12;
+        push(cx + half - 2 * half * t, cy - radius, 0, -1);
+      }
+      for (let i = 0; i <= 20; i += 1) {
+        const angle = Math.PI / 2 + (Math.PI * i) / 20;
+        push(
+          cx - half + Math.cos(angle) * radius,
+          cy + Math.sin(angle) * radius,
+          Math.cos(angle),
+          Math.sin(angle)
+        );
+      }
+      for (let i = 1; i < 12; i += 1) {
+        const t = i / 12;
+        push(cx - half + 2 * half * t, cy + radius, 0, 1);
+      }
+      return samples;
+    };
+
+    const nearestPerimeter = (samples, angle) => {
+      let best = samples[0];
+      let bestDiff = Infinity;
+      for (let i = 0; i < samples.length; i += 1) {
+        const diff = Math.abs(angleDiff(samples[i].angle, angle));
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          best = samples[i];
+        }
+      }
+      return best;
+    };
+
+    const strandPoints = (ax, ay, bx, by, spec, time, px, py, ext, echoOffset) => {
+      const dx = bx - ax;
+      const dy = by - ay;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len;
+      const ny = dx / len;
+      const pts = [];
+      const steps = 8;
+      const energy = state.energy;
+      const taut = 1 - energy * 0.42;
+      for (let i = 0; i <= steps; i += 1) {
+        const t = i / steps;
+        const bell = Math.sin(Math.PI * t);
+        const taper = smooth(Math.min(1, t * 2.4));
+        const wave =
+          Math.sin(t * Math.PI * spec.waveFreq + spec.phase + time * spec.speed) *
+          spec.waveAmp;
+        const drift =
+          Math.sin(t * Math.PI * 2.1 - time * 0.55 + spec.phase * 0.7) * 1.3;
+        const bow = spec.bow * bell * (0.7 + 0.3 * Math.sin(time * 0.5 + spec.phase));
+        const sag = spec.sag * bell * bell;
+        const parallax = (px * nx + py * ny) * bell * (0.4 + spec.depth * 0.6);
+        const pulse =
+          Math.sin(t * TAU * 1.35 - time * 7.5 + spec.phase * 2) *
+          bell *
+          energy *
+          2.8;
+        const shiver =
+          Math.sin(t * t * 64 + time * 42 + spec.phase) *
+          energy *
+          2.4 *
+          Math.pow(t, 3);
+        const offset =
+          ((bow + wave + drift + parallax) * taut + pulse + shiver) *
+            taper *
+            (0.4 + 0.6 * ext) +
+          (echoOffset || 0) * Math.sin(Math.PI * t * 1.25 + spec.phase) * taper;
+        pts.push([ax + dx * t + nx * offset, ay + dy * t + ny * offset + sag]);
+      }
+      return pts;
+    };
+
+    const pointAlong = (pts, t) => {
+      const f = clamp(t, 0, 1) * (pts.length - 1);
+      const i = Math.floor(f);
+      const j = Math.min(pts.length - 1, i + 1);
+      const k = f - i;
+      return [lerp(pts[i][0], pts[j][0], k), lerp(pts[i][1], pts[j][1], k)];
+    };
+
+    const state = {
+      shown: false,
+      active: false,
+      progress: 0,
+      pointerX: 0,
+      pointerY: 0,
+      displayX: 0,
+      displayY: 0,
+      pullX: 0,
+      pullY: 0,
+      tilt: 0,
+      velX: 0,
+      velY: 0,
+      energy: 0,
+      lagX: 0,
+      lagY: 0,
+      prevPointerX: 0,
+      prevPointerY: 0,
+      magnetX: 0,
+      magnetY: 0,
+      magnetRot: 0,
+      magnetScale: 1,
+      time: 0,
+      raf: 0,
+      last: 0,
+      visRaf: 0,
+    };
+
+    const RADIUS = 172;
+
+    const setLive = (live) => {
+      root.classList.toggle("is-live", live);
+    };
+
+    const scheduleVisibility = () => {
+      if (!state.visRaf) {
+        state.visRaf = requestAnimationFrame(updateVisibility);
+      }
+    };
+
+    const setShown = (next) => {
+      if (state.shown === next) return;
+      state.shown = next;
+      root.classList.toggle("is-visible", next);
+
+      if (next) {
+        root.removeAttribute("inert");
+        root.removeAttribute("aria-hidden");
+      } else {
+        root.setAttribute("inert", "");
+        root.setAttribute("aria-hidden", "true");
+        deactivate();
+      }
+    };
+
+    const updateVisibility = () => {
+      state.visRaf = 0;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const projectsTop = projects.getBoundingClientRect().top;
+      const hireTop = hire.getBoundingClientRect().top;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      setShown(projectsTop <= vh * 0.82 && hireTop > vh * 0.45 && !atBottom);
+    };
+
+    const startLoop = () => {
+      if (!state.raf) {
+        state.last = performance.now();
+        state.raf = requestAnimationFrame(tick);
+      }
+    };
+
+    const activate = () => {
+      if (
+        !state.shown ||
+        state.active ||
+        reduceMotion.matches ||
+        !finePointer.matches
+      ) {
+        return;
+      }
+
+      state.active = true;
+      state.displayX = state.pointerX;
+      state.displayY = state.pointerY;
+      state.prevPointerX = state.pointerX;
+      state.prevPointerY = state.pointerY;
+      document.documentElement.classList.add("hire-me-is-live");
+      setLive(true);
+      startLoop();
+    };
+
+    const deactivate = () => {
+      if (!state.active) return;
+      state.active = false;
+      document.documentElement.classList.remove("hire-me-is-live");
+      setLive(false);
+      startLoop();
+    };
+
+    const renderWeb = (rect) => {
+      const progress = state.progress;
+      const p = smooth(progress);
+      web.style.visibility = "visible";
+      cursorRoot.style.visibility = "visible";
+
+      const tilt = state.tilt;
+      const cosT = Math.cos(tilt);
+      const sinT = Math.sin(tilt);
+      const cursorTransform = `translate(${state.displayX.toFixed(2)} ${state.displayY.toFixed(2)}) rotate(${tilt.toFixed(2)})`;
+      cursorRoot.setAttribute("transform", cursorTransform);
+      snareLayer.setAttribute("transform", cursorTransform);
+
+      const cursorFade = smooth(progress * 1.35);
+      const energy = state.energy;
+      cursorMark.setAttribute("opacity", String(cursorFade));
+      cursorGlint.setAttribute(
+        "opacity",
+        String(cursorFade * (0.32 + energy * 0.25))
+      );
+      halo.setAttribute("opacity", String(p * (0.95 + energy * 0.4)));
+
+      const silkFade = smooth((progress - 0.12) / 0.82);
+      silkChords.forEach((chord, index) => {
+        const shimmer =
+          0.85 +
+          0.15 * Math.sin(state.time * 1.3 + index * 1.7) +
+          energy * 0.3;
+        chord.el.setAttribute(
+          "opacity",
+          String(chord.spec.opacity * silkFade * shimmer)
+        );
+      });
+      silkSpin.setAttribute(
+        "transform",
+        `rotate(${(Math.sin(state.time * 0.7) * 4).toFixed(2)} ${cursorCX} ${cursorCY})`
+      );
+
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const worldCX = state.displayX + cursorCX * cosT - cursorCY * sinT;
+      const worldCY = state.displayY + cursorCX * sinT + cursorCY * cosT;
+      const facing = Math.atan2(worldCY - centerY, worldCX - centerX);
+      const perimeter = buildPerimeter(rect);
+
+      strands.forEach((spec, index) => {
+        const els = strandEls[index];
+        const local = (progress - spec.delay) / Math.max(0.08, 1 - spec.delay);
+        const ext = smooth(local);
+        els.ext = ext;
+        if (ext <= 0.001) {
+          els.main.setAttribute("opacity", "0");
+          els.echo.setAttribute("opacity", "0");
+          if (els.shadow) els.shadow.setAttribute("opacity", "0");
+          els.dot.setAttribute("opacity", "0");
+          if (els.wrap) els.wrap.setAttribute("opacity", "0");
+          if (els.knot) els.knot.setAttribute("opacity", "0");
+          els.pts = [];
+          return;
+        }
+
+        const anchor = nearestPerimeter(perimeter, facing + spec.spread);
+        const depthShift = spec.depth * 1.6 - 0.8;
+        const ax = anchor.x + anchor.nx * depthShift;
+        const ay = anchor.y + anchor.ny * depthShift;
+
+        const targetAngle = Math.atan2(ay - worldCY, ax - worldCX) + spec.jitter;
+        let attach = nearestOutline(targetAngle - tilt);
+        if (spec.wrap) {
+          attach =
+            (attach + spec.wrap + outlineSamples.length) % outlineSamples.length;
+        }
+        const localSample = outlineSamples[attach];
+        const outX = localSample.x + localSample.nx * 0.7;
+        const outY = localSample.y + localSample.ny * 0.7;
+        const endX = state.displayX + outX * cosT - outY * sinT;
+        const endY = state.displayY + outX * sinT + outY * cosT;
+        const bx = lerp(ax, endX, ext);
+        const by = lerp(ay, endY, ext);
+
+        const px = -state.velX * spec.depth * 0.85;
+        const py = -state.velY * spec.depth * 0.85;
+
+        const pts = strandPoints(ax, ay, bx, by, spec, state.time, px, py, ext, 0);
+        els.pts = pts;
+        els.main.setAttribute("d", pathD(pts, 1));
+        els.main.setAttribute(
+          "opacity",
+          String(clamp(spec.opacity * ext * (1 + energy * 0.45), 0, 1))
+        );
+
+        const echoPts = strandPoints(
+          ax,
+          ay,
+          bx,
+          by,
+          spec,
+          state.time + 0.8,
+          px,
+          py,
+          ext,
+          spec.echoOffset
+        );
+        const echoD = pathD(echoPts, 1);
+        els.echo.setAttribute("d", echoD);
+        els.echo.setAttribute(
+          "opacity",
+          String(spec.opacity * 0.4 * ext * (1 + energy * 0.3))
+        );
+
+        if (els.shadow) {
+          els.shadow.setAttribute("d", echoD);
+          els.shadow.setAttribute("opacity", String(0.1 * spec.depth * ext));
+        }
+
+        els.dot.setAttribute("cx", ax.toFixed(2));
+        els.dot.setAttribute("cy", ay.toFixed(2));
+        els.dot.setAttribute(
+          "opacity",
+          String((0.3 + spec.depth * 0.35) * ext * (1 + energy * 0.5))
+        );
+
+        if (els.wrap && els.knot) {
+          const span = 3 + Math.round(spec.depth * 3 + energy * 2.5);
+          const arcPts = [];
+          const grip = 1.5 + energy * 0.7;
+          for (let i = -span; i <= span; i += 1) {
+            const s =
+              outlineSamples[
+                (attach + i + outlineSamples.length) % outlineSamples.length
+              ];
+            arcPts.push([s.x + s.nx * grip, s.y + s.ny * grip]);
+          }
+          els.wrap.setAttribute("d", pathD(arcPts, 1));
+          els.wrap.setAttribute(
+            "opacity",
+            String(clamp(spec.opacity * 0.75 * ext * (1 + energy * 0.6), 0, 1))
+          );
+          const knotJitter = Math.sin(state.time * 32 + index * 2.1) * energy * 0.7;
+          const knotX =
+            localSample.x + localSample.nx * 1.2 + knotJitter * 0.6;
+          const knotY =
+            localSample.y + localSample.ny * 1.2 + knotJitter * 0.4;
+          els.knot.setAttribute("cx", knotX.toFixed(2));
+          els.knot.setAttribute("cy", knotY.toFixed(2));
+          els.knot.setAttribute(
+            "opacity",
+            String(clamp(0.65 * ext * (1 + energy * 0.45), 0, 1))
+          );
+        }
+      });
+
+      crossEls.forEach((cross) => {
+        const spec = cross.spec;
+        const a = strandEls[spec.a];
+        const b = strandEls[spec.b];
+        if (!a.pts.length || !b.pts.length) {
+          cross.el.setAttribute("opacity", "0");
+          cross.dot.setAttribute("opacity", "0");
+          return;
+        }
+        const crossExt = smooth(
+          (progress - spec.delay) / Math.max(0.08, 1 - spec.delay)
+        );
+        if (crossExt <= 0.001) {
+          cross.el.setAttribute("opacity", "0");
+          cross.dot.setAttribute("opacity", "0");
+          return;
+        }
+        const pa = pointAlong(a.pts, spec.t);
+        const pb = pointAlong(b.pts, spec.t);
+        const dx = pb[0] - pa[0];
+        const dy = pb[1] - pa[1];
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+        const mx = (pa[0] + pb[0]) / 2 + nx * spec.bow;
+        const my = (pa[1] + pb[1]) / 2 + ny * spec.bow;
+        cross.el.setAttribute(
+          "d",
+          `M${pa[0].toFixed(2)} ${pa[1].toFixed(2)} Q${mx.toFixed(2)} ${my.toFixed(2)} ${pb[0].toFixed(2)} ${pb[1].toFixed(2)}`
+        );
+        cross.el.setAttribute(
+          "opacity",
+          String(clamp(spec.opacity * crossExt * (1 + energy * 0.4), 0, 1))
+        );
+        cross.dot.setAttribute("cx", mx.toFixed(2));
+        cross.dot.setAttribute("cy", my.toFixed(2));
+        cross.dot.setAttribute(
+          "opacity",
+          String(clamp(0.4 * crossExt * (1 + energy * 0.5), 0, 1))
+        );
+      });
+
+      ambientEls.forEach((ambient) => {
+        const spec = ambient.spec;
+        const ax =
+          state.displayX + spec.ox + Math.sin(state.time * spec.speed) * spec.amp;
+        const ay =
+          state.displayY +
+          spec.oy +
+          Math.cos(state.time * spec.speed * 0.8) * spec.amp * 0.5;
+        const pts = [
+          [ax - 340, ay + 90],
+          [ax - 160, ay - 50],
+          [ax, ay],
+          [ax + 170, ay + 70],
+          [ax + 360, ay - 40],
+        ];
+        ambient.el.setAttribute("d", pathD(pts, 1));
+        ambient.el.setAttribute("opacity", String(spec.opacity * p));
+      });
+    };
+
+    const tick = (now) => {
+      state.raf = 0;
+      const dtMs = Math.min(now - (state.last || now), 48);
+      state.last = now;
+      const dt = Math.max(0.4, dtMs / 16.667);
+      state.time += dtMs / 1000;
+
+      const rawVX = state.active
+        ? clamp(state.pointerX - state.prevPointerX, -60, 60)
+        : 0;
+      const rawVY = state.active
+        ? clamp(state.pointerY - state.prevPointerY, -60, 60)
+        : 0;
+      state.velX += (rawVX - state.velX) * 0.22;
+      state.velY += (rawVY - state.velY) * 0.22;
+      state.prevPointerX = state.pointerX;
+      state.prevPointerY = state.pointerY;
+
+      const speed = Math.hypot(state.velX, state.velY);
+      const energyTarget = state.active ? clamp((speed - 3) / 24, 0, 1) : 0;
+      const energyEase = 1 - Math.pow(state.active ? 0.8 : 0.88, dt);
+      state.energy += (energyTarget - state.energy) * energyEase;
+      if (state.energy < 0.001) state.energy = 0;
+
+      const lagEase = 1 - Math.pow(0.7, dt);
+      const lagScale = 0.22 + state.energy * 0.26;
+      state.lagX += (-state.velX * lagScale - state.lagX) * lagEase;
+      state.lagY += (-state.velY * lagScale - state.lagY) * lagEase;
+
+      const progressTarget = state.active ? 1 : 0;
+      const progressEase = 1 - Math.pow(state.active ? 0.86 : 0.8, dt);
+      state.progress += (progressTarget - state.progress) * progressEase;
+      if (Math.abs(progressTarget - state.progress) < 0.0015) {
+        state.progress = progressTarget;
+      }
+
+      const rectNow = btn.getBoundingClientRect();
+      const centerX = rectNow.left + rectNow.width / 2;
+      const centerY = rectNow.top + rectNow.height / 2;
+      let targetX = 0;
+      let targetY = 0;
+      let targetRot = 0;
+      let targetScale = 1;
+      let pullTargetX = 0;
+      let pullTargetY = 0;
+      let tiltTarget = 0;
+
+      if (state.active) {
+        const dx = state.pointerX - centerX;
+        const dy = state.pointerY - centerY;
+        const dist = Math.hypot(dx, dy) || 1;
+        const proximity = clamp(1 - dist / 240, 0, 1);
+        const pull = smooth(proximity);
+        targetX = (dx / dist) * 11 * pull;
+        targetY = (dy / dist) * 7 * pull;
+        targetRot = (dx / dist) * 4.5 * pull;
+        targetScale = 1 + 0.025 * pull;
+
+        const strain = smooth(clamp(1 - dist / RADIUS, 0, 1));
+        pullTargetX = (-dx / dist) * (7 + state.energy * 7) * strain;
+        pullTargetY = (-dy / dist) * (7 + state.energy * 7) * strain;
+        tiltTarget = (-dx / dist) * 4 * strain;
+      }
+
+      const pullEase = 1 - Math.pow(0.68, dt);
+      state.pullX += (pullTargetX - state.pullX) * pullEase;
+      state.pullY += (pullTargetY - state.pullY) * pullEase;
+      state.tilt += (tiltTarget - state.tilt) * pullEase;
+
+      const tremorAmp = 0.55 + state.energy * 1.9;
+      const tremorX =
+        Math.sin(state.time * 14.2) * tremorAmp +
+        Math.sin(state.time * 47.3) * state.energy * 0.8;
+      const tremorY =
+        Math.cos(state.time * 11.7) * tremorAmp +
+        Math.cos(state.time * 41.1) * state.energy * 0.7;
+      state.displayX =
+        state.pointerX + state.pullX + state.lagX + (state.active ? tremorX : 0);
+      state.displayY =
+        state.pointerY + state.pullY + state.lagY + (state.active ? tremorY : 0);
+
+      const magnetEase = 1 - Math.pow(0.86, dt);
+      state.magnetX += (targetX - state.magnetX) * magnetEase;
+      state.magnetY += (targetY - state.magnetY) * magnetEase;
+      state.magnetRot += (targetRot - state.magnetRot) * magnetEase;
+      state.magnetScale += (targetScale - state.magnetScale) * magnetEase;
+
+      const btnShiver = state.energy * 0.55;
+      btn.style.transform = `translate3d(${(state.magnetX + Math.sin(state.time * 39.7) * btnShiver).toFixed(2)}px, ${(state.magnetY + Math.cos(state.time * 33.1) * btnShiver).toFixed(2)}px, 0) rotate(${(state.magnetRot + Math.sin(state.time * 28.4) * btnShiver * 0.3).toFixed(2)}deg) scale(${state.magnetScale.toFixed(4)})`;
+
+      if (state.progress > 0.002) {
+        renderWeb(btn.getBoundingClientRect());
+      } else {
+        web.style.visibility = "hidden";
+        cursorRoot.style.visibility = "hidden";
+      }
+
+      const settled =
+        !state.active &&
+        state.progress <= 0.002 &&
+        Math.abs(state.magnetX) < 0.02 &&
+        Math.abs(state.magnetY) < 0.02 &&
+        Math.abs(state.magnetRot) < 0.01 &&
+        Math.abs(state.magnetScale - 1) < 0.0005;
+
+      if (settled) {
+        state.magnetX = 0;
+        state.magnetY = 0;
+        state.magnetRot = 0;
+        state.magnetScale = 1;
+        state.pullX = 0;
+        state.pullY = 0;
+        state.tilt = 0;
+        state.progress = 0;
+        btn.style.transform = "";
+        web.style.visibility = "hidden";
+        cursorRoot.style.visibility = "hidden";
+        return;
+      }
+
+      state.raf = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        if (
+          !state.shown ||
+          event.pointerType === "touch" ||
+          reduceMotion.matches ||
+          !finePointer.matches
+        ) {
+          return;
+        }
+
+        state.pointerX = event.clientX;
+        state.pointerY = event.clientY;
+
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dist = Math.hypot(event.clientX - cx, event.clientY - cy);
+
+        if (state.active) {
+          if (dist > RADIUS + 48) deactivate();
+        } else if (dist <= RADIUS) {
+          activate();
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        deactivate();
+        scheduleVisibility();
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", () => {
+      deactivate();
+      scheduleVisibility();
+    });
+
+    window.addEventListener("blur", deactivate);
+    window.addEventListener("pagehide", deactivate);
+    document.documentElement.addEventListener("pointerleave", deactivate);
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") deactivate();
+    });
+
+    if (typeof reduceMotion.addEventListener === "function") {
+      reduceMotion.addEventListener("change", () => {
+        if (reduceMotion.matches) deactivate();
+      });
+    }
+
+    updateVisibility();
+    window.addEventListener("load", scheduleVisibility, { once: true });
+    window.setTimeout(scheduleVisibility, 350);
+  })();
+</script>

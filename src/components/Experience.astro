@@ -1,0 +1,101 @@
+---
+import { Calendar, FolderGit } from '@lucide/astro';
+import { internships } from '../data/content';
+---
+
+<section id="experience" class="scroll-mt-20 bg-charcoal/40 py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="section-heading" data-section-heading>
+      <span class="section-heading-line" aria-hidden="true"></span>
+      <h1 class="section-heading-title font-display text-3xl font-bold text-paper sm:text-4xl">
+        <span class="section-heading-clip"><span class="section-heading-text">Experience</span></span>
+      </h1>
+    </div>
+    <div class="mt-16 grid items-stretch gap-6 md:mt-20 md:grid-cols-2">
+      {internships.map((internship) => (
+        <article class="internship-banner relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card p-7 sm:p-8">
+          <div class="relative flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h3 class="font-display text-2xl font-semibold text-paper">{internship.company}</h3>
+              <p class="mt-2 text-mist">{internship.role}</p>
+            </div>
+            <p class="inline-flex items-center gap-2 rounded-full border border-line/80 bg-surface/60 px-3 py-1 text-xs font-medium text-mist">
+              <Calendar size={14} class="text-accent" />
+              {internship.period}
+            </p>
+          </div>
+          <p class="relative mt-6 text-mist">{internship.summary}</p>
+          <ul class="relative mt-6 space-y-2">
+            {internship.responsibilities.map((responsibility) => (
+              <li class="flex gap-3 text-sm text-mist">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent/80"></span>
+                {responsibility}
+              </li>
+            ))}
+          </ul>
+          <div class="relative mt-auto pt-8">
+            <p class="text-xs font-semibold uppercase tracking-wider text-mist">Associated Work</p>
+            <div class="mt-4 space-y-2">
+              {internship.projects.map((project) => (
+                <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line/70 px-4 py-3">
+                  <p class="font-medium text-paper">{project.title}</p>
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+                      <FolderGit size={14} />
+                      Source
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .internship-banner {
+    transition:
+      transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+      border-color 0.35s ease,
+      background-color 0.35s ease,
+      box-shadow 0.35s ease;
+    transform-origin: center;
+  }
+
+  .internship-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(90% 70% at 50% 0%, rgba(201, 208, 215, 0.1), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .internship-banner:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: rgba(201, 208, 215, 0.4);
+    background-color: rgba(48, 54, 63, 0.82);
+    box-shadow:
+      0 26px 50px -24px rgba(0, 0, 0, 0.6),
+      0 14px 40px -20px rgba(0, 0, 0, 0.45);
+  }
+
+  .internship-banner:hover::before {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .internship-banner {
+      transition: none;
+    }
+
+    .internship-banner:hover {
+      transform: none;
+    }
+  }
+</style>
