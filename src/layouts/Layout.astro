@@ -10,8 +10,13 @@ interface Props {
 }
 
 const { title, description, canonical } = Astro.props;
+const site = Astro.site ?? new URL('https://gouravjangid0.github.io');
 const basePath = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-const canonicalUrl = canonical ?? `https://gouravjangid0.github.io${basePath}`;
+const currentPath = Astro.url.pathname.startsWith(basePath)
+  ? Astro.url.pathname
+  : `${basePath}${Astro.url.pathname.replace(/^\//, '')}`;
+const canonicalPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+const canonicalUrl = canonical ?? new URL(canonicalPath, site).href;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
